@@ -105,7 +105,7 @@ ClaimLens includes a deterministic multi-domain benchmark suite (`backend/eval_b
 ```bash
 cd backend
 python eval_benchmark.py
-
+```
 ---
 
 ### License
