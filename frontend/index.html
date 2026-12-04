@@ -1,0 +1,3170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClaimLens — Gothic Black MD3 Workspace</title>
+  <!-- Google Fonts: Plus Jakarta Sans & Material Symbols Rounded -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400..600,0..1,0" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. MATERIAL 3 EXPRESSIVE DESIGN TOKENS (GOTHIC BLACK #120321 EDITION)
+       Zero 1px borders anywhere. Depth created purely via tonal layering.
+       ========================================================================== */
+    :root {
+      /* Obsidian-Tinted Light Surface Ladder */
+      --md-sys-color-surface: #F7F5FA;
+      --md-sys-color-surface-container-lowest: #FFFFFF;
+      --md-sys-color-surface-container-low: #F2EFF7;
+      --md-sys-color-surface-container: #ECE7F3;
+      --md-sys-color-surface-container-high: #E4DDF0;
+
+      /* Gothic Black Primary & Secondary Roles */
+      --md-sys-color-primary: #120321;
+      --md-sys-color-primary-mid: #240D3B;
+      --md-sys-color-primary-deep: #351654;
+      --md-sys-color-on-primary: #FFFFFF;
+      --md-sys-color-secondary-container: #E6DDF2;
+      --md-sys-color-on-secondary-container: #120321;
+
+      /* Semantic Status Containers */
+      --md-sys-color-tertiary: #137333;
+      --md-sys-color-tertiary-container: #E6F4EA;
+      --md-sys-color-on-tertiary-container: #137333;
+      --md-sys-color-warning: #B06000;
+      --md-sys-color-warning-container: #FEF7E0;
+      --md-sys-color-on-warning-container: #B06000;
+      --md-sys-color-error: #C5221F;
+      --md-sys-color-error-container: #FCE8E6;
+      --md-sys-color-on-error-container: #C5221F;
+
+      /* Typography Ink Colors */
+      --md-sys-color-on-surface: #16121C;
+      --md-sys-color-on-surface-variant: #4A4354;
+
+      /* MD3 Emphasized Decelerate & Spring Motion */
+      --md-motion-emphasized: cubic-bezier(0.2, 0.0, 0, 1.0);
+      --md-motion-spring: cubic-bezier(0.34, 1.36, 0.64, 1);
+
+      /* Concentric Radii */
+      --radius-pass: 28px;
+      --radius-tile: 24px;
+      --radius-inner: 16px;
+      --radius-group-outer: 24px;
+      --radius-group-inner: 6px;
+      --radius-pill: 9999px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--md-sys-color-surface);
+      color: var(--md-sys-color-on-surface);
+      line-height: 1.45;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    .ms-icon {
+      font-family: 'Material Symbols Rounded';
+      font-weight: 400;
+      font-style: normal;
+      font-size: 22px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+      font-variation-settings: 'FILL' 0, 'wght' 450, 'GRAD' 0, 'opsz' 24;
+      transition: font-variation-settings 0.25s var(--md-motion-emphasized), transform 0.25s var(--md-motion-emphasized);
+      user-select: none;
+    }
+
+    .ms-icon.filled {
+      font-variation-settings: 'FILL' 1, 'wght' 550, 'GRAD' 0, 'opsz' 24;
+    }
+
+    /* ==========================================================================
+       2. MD3 TACTILE RIPPLE & 8% / 12% STATE LAYERS
+       ========================================================================== */
+    .md-interactive {
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.26s var(--md-motion-emphasized),
+                  background-color 0.24s var(--md-motion-emphasized),
+                  border-radius 0.28s var(--md-motion-emphasized),
+                  box-shadow 0.24s var(--md-motion-emphasized);
+    }
+
+    .md-interactive::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-color: currentColor;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s var(--md-motion-emphasized);
+    }
+
+    .md-interactive:hover::after {
+      opacity: 0.08;
+    }
+
+    .md-interactive:active {
+      transform: scale(0.985);
+    }
+
+    .md-interactive:active::after {
+      opacity: 0.12;
+    }
+
+    .ripple-wave {
+      position: absolute;
+      border-radius: 50%;
+      transform: scale(0);
+      animation: mdRipple 0.55s var(--md-motion-emphasized);
+      background-color: currentColor;
+      opacity: 0.16;
+      pointer-events: none;
+    }
+
+    @keyframes mdRipple {
+      to {
+        transform: scale(2.8);
+        opacity: 0;
+      }
+    }
+
+    /* ==========================================================================
+       3. CENTERED CONTAINER & TOP HEADER WITH LOCAL PROFILE SWITCHER
+       ========================================================================== */
+    .main-container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 24px 24px 132px;
+    }
+
+    .top-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .wallet-emblem {
+      width: 44px;
+      height: 44px;
+      border-radius: 15px;
+      background: linear-gradient(135deg, #120321 0%, #240D3B 58%, #351654 100%);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 16px rgba(18, 3, 33, 0.22);
+    }
+
+    .brand-name {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--md-sys-color-primary);
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--md-sys-color-on-surface-variant);
+    }
+
+    /* Profile Switcher Pill & Popover */
+    .profile-switcher-wrap {
+      position: relative;
+    }
+
+    .profile-pill-btn {
+      height: 48px;
+      padding: 0 16px 0 8px;
+      border-radius: var(--radius-pill);
+      background-color: var(--md-sys-color-surface-container-lowest);
+      color: var(--md-sys-color-on-surface);
+      border: none;
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 4px 14px rgba(18, 3, 33, 0.06);
+    }
+
+    .profile-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background-color: var(--md-sys-color-secondary-container);
+      color: var(--md-sys-color-on-secondary-container);
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .profile-info-text {
+      text-align: left;
+    }
+
+    .profile-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      line-height: 1.15;
+    }
+
+    .profile-sub {
+      font-size: 11.5px;
+      color: var(--md-sys-color-on-surface-variant);
+    }
+
+    .profile-dropdown {
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      width: 350px;
+      max-width: calc(100vw - 32px);
+      background-color: var(--md-sys-color-surface-container-lowest);
+      border-radius: 24px;
+      padding: 8px;
+      box-shadow: 0 18px 44px rgba(18, 3, 33, 0.16);
+      z-index: 95;
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .profile-dropdown.open {
+      display: flex;
+      animation: menuPop 0.24s var(--md-motion-emphasized);
+    }
+
+    @keyframes menuPop {
+      from { opacity: 0; transform: translateY(-8px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .profile-option-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 8px;
+      border-radius: 18px;
+      background-color: transparent;
+      transition: background-color 0.2s var(--md-motion-emphasized);
+    }
+
+    .profile-option-row.active {
+      background-color: var(--md-sys-color-secondary-container);
+      color: var(--md-sys-color-on-secondary-container);
+    }
+
+    .profile-select-area {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 8px;
+      border-radius: 14px;
+      border: none;
+      background: transparent;
+      text-align: left;
+      font-family: inherit;
+      color: inherit;
+    }
+
+    .profile-row-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .icon-circle-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: none;
+      background-color: rgba(18, 3, 33, 0.08);
+      color: var(--md-sys-color-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .icon-circle-btn.danger {
+      background-color: var(--md-sys-color-error-container);
+      color: var(--md-sys-color-error);
+    }
+
+    .icon-circle-btn:disabled {
+      opacity: 0.32;
+      pointer-events: none;
+    }
+
+    .create-profile-action {
+      margin-top: 4px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      border: none;
+      background-color: var(--md-sys-color-surface-container-low);
+      color: var(--md-sys-color-primary);
+      width: 100%;
+      text-align: left;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* ==========================================================================
+       4. EXPANDING FLOATING BOTTOM-CENTER GOOGLE WALLET PILL NAVBAR
+       Inactive tabs show ICON ONLY (48x48 circular target).
+       Active tab smoothly expands to show ICON + LABEL inside #120321 pill.
+       ========================================================================== */
+    .floating-wallet-nav {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 80;
+      background-color: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-radius: var(--radius-pill);
+      padding: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 12px 34px rgba(18, 3, 33, 0.16), 0 2px 8px rgba(18, 3, 33, 0.08);
+    }
+
+    .wallet-nav-tab {
+      height: 48px;
+      min-width: 48px;
+      padding: 0 13px;
+      border-radius: var(--radius-pill);
+      border: none;
+      background: transparent;
+      color: var(--md-sys-color-primary);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+      white-space: nowrap;
+      transition: background-color 0.28s var(--md-motion-emphasized),
+                  color 0.24s var(--md-motion-emphasized),
+                  padding 0.32s var(--md-motion-emphasized),
+                  gap 0.32s var(--md-motion-emphasized);
+    }
+
+    .wallet-nav-tab .nav-tab-expandable {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      max-width: 0;
+      opacity: 0;
+      overflow: hidden;
+      transform: translateX(-4px);
+      transition: max-width 0.34s var(--md-motion-emphasized),
+                  opacity 0.24s var(--md-motion-emphasized),
+                  transform 0.28s var(--md-motion-emphasized);
+    }
+
+    .wallet-nav-tab.active {
+      background-color: var(--md-sys-color-primary);
+      color: var(--md-sys-color-on-primary);
+      font-weight: 600;
+      padding: 0 20px;
+      gap: 8px;
+    }
+
+    .wallet-nav-tab.active .nav-tab-expandable {
+      max-width: 220px;
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .wallet-nav-tab.active .ms-icon {
+      font-variation-settings: 'FILL' 1, 'wght' 600, 'GRAD' 0, 'opsz' 24;
+    }
+
+    .nav-count-badge {
+      background-color: rgba(255, 255, 255, 0.2);
+      color: #FFFFFF;
+      font-size: 11.5px;
+      font-weight: 700;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 6px;
+      border-radius: var(--radius-pill);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ==========================================================================
+       5. VIEW ROUTER PANELS & TYPOGRAPHY
+       ========================================================================== */
+    .view-section {
+      display: none;
+      animation: viewFade 0.28s var(--md-motion-emphasized);
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    @keyframes viewFade {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .page-heading-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .page-title {
+      font-size: clamp(26px, 3vw, 34px);
+      font-weight: 500;
+      letter-spacing: -0.025em;
+      color: var(--md-sys-color-primary);
+      line-height: 1.18;
+    }
+
+    .page-subtitle {
+      font-size: 14.5px;
+      color: var(--md-sys-color-on-surface-variant);
+      margin-top: 4px;
+    }
+
+    /* ==========================================================================
+       6. DOMAIN MODE PILL CHIPS
+       ========================================================================== */
+    .domain-chip-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 22px;
+      scrollbar-width: none;
+    }
+
+    .domain-chip-row::-webkit-scrollbar {
+      display: none;
+    }
+
+    .md-domain-chip {
+      height: 40px;
+      padding: 0 18px;
+      border-radius: 14px;
+      background-color: var(--md-sys-color-surface-container-lowest);
+      color: var(--md-sys-color-on-surface-variant);
+      border: none;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .md-domain-chip.selected {
+      background-color: var(--md-sys-color-secondary-container);
+      color: var(--md-sys-color-on-secondary-container);
+      border-radius: var(--radius-pill);
+      font-weight: 600;
+    }
+
+    .md-domain-chip.selected .ms-icon {
+      font-variation-settings: 'FILL' 1, 'wght' 600, 'GRAD' 0, 'opsz' 20;
+    }
+
+    /* ==========================================================================
+       7. TACTILE GOTHIC BLACK (#120321) HERO PASS CARD
+       ========================================================================== */
+    .hero-pass-card {
+      background: linear-gradient(135deg, #120321 0%, #240D3B 58%, #351654 100%);
+      color: #FFFFFF;
+      border-radius: var(--radius-pass);
+      padding: 28px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 16px 38px rgba(18, 3, 33, 0.26);
+      margin-bottom: 26px;
+    }
+
+    .hero-pass-card::before {
+      content: '';
+      position: absolute;
+      width: 380px;
+      height: 380px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(230, 221, 242, 0.18) 0%, rgba(230, 221, 242, 0) 70%);
+      top: -150px;
+      right: -80px;
+      pointer-events: none;
+    }
+
+    .pass-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .pass-profile-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .pass-icon-circle {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background-color: rgba(255, 255, 255, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pinned-badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 36px;
+      padding: 0 14px;
+      border-radius: var(--radius-pill);
+      background-color: rgba(230, 221, 242, 0.18);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 500;
+      border: none;
+      font-family: inherit;
+    }
+
+    .pass-upload-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 22px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .pass-slot-card {
+      background-color: rgba(255, 255, 255, 0.09);
+      backdrop-filter: blur(8px);
+      border-radius: 20px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .slot-label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.82);
+      font-weight: 500;
+    }
+
+    .slot-file-display {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background-color: rgba(18, 3, 33, 0.45);
+      padding: 12px 14px;
+      border-radius: 14px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #FFFFFF;
+    }
+
+    .slot-file-name {
+      flex: 1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .slot-action-pills {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .mini-glass-pill {
+      height: 34px;
+      padding: 0 13px;
+      border-radius: var(--radius-pill);
+      background-color: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+      border: none;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pass-cta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 1;
+    }
+
+    .pass-cta-buttons {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-run-audit {
+      height: 52px;
+      padding: 0 28px;
+      border-radius: var(--radius-pill);
+      background-color: #FFFFFF;
+      color: var(--md-sys-color-primary);
+      border: none;
+      font-family: inherit;
+      font-size: 15.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+    }
+
+    .btn-sample-case {
+      height: 52px;
+      padding: 0 22px;
+      border-radius: var(--radius-pill);
+      background-color: rgba(255, 255, 255, 0.15);
+      color: #FFFFFF;
+      border: none;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pass-helper-note {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.82);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .md-linear-progress {
+      height: 4px;
+      width: 100%;
+      background-color: rgba(255, 255, 255, 0.2);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+      margin-top: 18px;
+      display: none;
+    }
+
+    .md-linear-progress.active {
+      display: block;
+    }
+
+    .md-linear-progress-bar {
+      height: 100%;
+      width: 45%;
+      background-color: #FFFFFF;
+      border-radius: var(--radius-pill);
+      animation: mdIndeterminate 1s infinite var(--md-motion-emphasized);
+    }
+
+    @keyframes mdIndeterminate {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(260%); }
+    }
+
+    /* ==========================================================================
+       8. SUMMARY METRIC CARDS & SEGMENTED RESULT TABS
+       ========================================================================== */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 26px;
+    }
+
+    .metric-tonal-card {
+      background-color: var(--md-sys-color-surface-container-lowest);
+      border-radius: var(--radius-tile);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .metric-tonal-card.highlight {
+      background-color: var(--md-sys-color-surface-container-low);
+    }
+
+    .metric-label {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--md-sys-color-on-surface-variant);
+    }
+
+    .metric-value {
+      font-size: clamp(22px, 2.2vw, 28px);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--md-sys-color-primary);
+    }
+
+    .metric-value.green { color: var(--md-sys-color-tertiary); }
+    .metric-value.red { color: var(--md-sys-color-error); }
+
+    .metric-chip {
+      align-self: flex-start;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background-color: var(--md-sys-color-surface-container-low);
+      color: var(--md-sys-color-on-surface-variant);
+      margin-top: 2px;
+    }
+
+    .results-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .segmented-pill-group {
+      background-color: var(--md-sys-color-surface-container-low);
+      padding: 5px;
+      border-radius: var(--radius-pill);
+      display: inline-flex;
+      gap: 4px;
+    }
+
+    .segment-btn {
+      height: 40px;
+      padding: 0 20px;
+      border-radius: var(--radius-pill);
+      border: none;
+      background: transparent;
+      color: var(--md-sys-color-on-surface-variant);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .segment-btn.active {
+      background-color: var(--md-sys-color-primary);
+      color: var(--md-sys-color-on-primary);
+      box-shadow: 0 4px 12px rgba(18, 3, 33, 0.16);
+    }
+
+    /* ==========================================================================
+       9. GOOGLE WALLET GROUPED LIST ROWS + VERIFIABLE PROOF & INLINE OVERRIDES
+       ========================================================================== */
+    .md-grouped-list {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .md-group-row {
+      background-color: var(--md-sys-color-surface-container-lowest);
+      padding: 20px 24px;
+      border-radius: var(--radius-group-inner);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      color: var(--md-sys-color-on-surface);
+      text-align: left;
+      border: none;
+      width: 100%;
+      font-family: inherit;
+    }
+
+    .md-group-row:first-child {
+      border-top-left-radius: var(--radius-group-outer);
+      border-top-right-radius: var(--radius-group-outer);
+    }
+
+    .md-group-row:last-child {
+      border-bottom-left-radius: var(--radius-group-outer);
+      border-bottom-right-radius: var(--radius-group-outer);
+    }
+
+    .md-group-row:only-child {
+      border-radius: var(--radius-group-outer);
+    }
+
+    .row-main-flex {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      width: 100%;
+    }
+
+    .row-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .row-status-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .row-status-icon.approved {
+      background-color: var(--md-sys-color-tertiary-container);
+      color: var(--md-sys-color-on-tertiary-container);
+    }
+
+    .row-status-icon.flagged {
+      background-color: var(--md-sys-color-error-container);
+      color: var(--md-sys-color-on-error-container);
+    }
+
+    .row-status-icon.partial {
+      background-color: var(--md-sys-color-warning-container);
+      color: var(--md-sys-color-on-warning-container);
+    }
+
+    .row-status-icon.neutral {
+      background-color: var(--md-sys-color-secondary-container);
+      color: var(--md-sys-color-on-secondary-container);
+    }
+
+    .row-main-title {
+      font-size: 15.5px;
+      font-weight: 600;
+      color: var(--md-sys-color-on-surface);
+    }
+
+    .row-clause-ref {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--md-sys-color-primary);
+      margin-top: 2px;
+    }
+
+    .row-explanation {
+      font-size: 13.5px;
+      color: var(--md-sys-color-on-surface-variant);
+      margin-top: 4px;
+    }
+
+    .row-custom-rules-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px;
+      padding: 6px 12px;
+      border-radius: 12px;
+      background-color: var(--md-sys-color-surface-container-low);
+      color: var(--md-sys-color-on-surface-variant);
+      font-size: 12.5px;
+      font-weight: 500;
+    }
+
+    .row-controls-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+
+    .row-action-chip {
+      height: 32px;
+      padding: 0 12px;
+      border-radius: var(--radius-pill);
+      background-color: var(--md-sys-color-surface-container-low);
+      color: var(--md-sys-color-primary);
+      border: none;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .row-action-chip.active {
+      background-color: var(--md-sys-color-primary);
+      color: var(--md-sys-color-on-primary);
+    }
+
+    .row-right-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .row-amount-stack {
+      text-align: right;
+    }
+
+    .row-amount {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--md-sys-color-on-surface);
+    }
+
+    .row-billed-sub {
+      font-size: 12px;
+      color: var(--md-sys-color-on-surface-variant);
+    }
+
+    .status-pill {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+      white-space: nowrap;
+    }
+
+    .status-pill.approved {
+      background-color: var(--md-sys-color-tertiary-container);
+      color: var(--md-sys-color-on-tertiary-container);
+    }
+
+    .status-pill.flagged {
+      background-color: var(--md-sys-color-error-container);
+      color: var(--md-sys-color-on-error-container);
+    }
+
+    .status-pill.partial {
+      background-color: var(--md-sys-color-warning-container);
+      color: var(--md-sys-color-on-warning-container);
+    }
+
+    /* Expandable Verifiable Policy Proof Drawer */
+    .policy-proof-drawer {
+      display: none;
+      background-color: var(--md-sys-color-surface-container-low);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-left: 56px;
+      flex-direction: column;
+      gap: 6px;
+      animation: viewFade 0.22s var(--md-motion-emphasized);
+    }
+
+    .policy-proof-drawer.open {
+      display: flex;
+    }
+
+    .proof-header-tag {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--md-sys-color-primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .proof-snippet-quote {
+      font-size: 13.5px;
+      font-style: italic;
+      color: var(--md-sys-color-on-surface);
+      line-height: 1.5;
+      background-color: rgba(255, 255, 255, 0.82);
+      border-radius: 12px;
+      padding: 10px 14px;
+    }
+
+    /* Expandable Inline Human Override Editor */
+    .inline-override-drawer {
+      display: none;
+      background-color: var(--md-sys-color-surface-container);
+      border-radius: 18px;
+      padding: 14px 16px;
+      margin-left: 56px;
+      align-items: flex-end;
+      gap: 12px;
+      flex-wrap: wrap;
+      animation: viewFade 0.22s var(--md-motion-emphasized);
+    }
+
+    .inline-override-drawer.open {
+      display: flex;
+    }
+
+    .override-field {
+      background-color: var(--md-sys-color-surface-container-lowest);
+      border-radius: 12px;
+      padding: 8px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 170px;
+    }
+
+    .override-field label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--md-sys-color-primary);
+    }
+
+    .override-field select, .override-field input {
+      border: none;
+      outline: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--md-sys-color-on-surface);
+    }
+
+    /* Formal Cover Letter Card */
+    .cover-letter-card {
+      background-color: var(--md-sys-color-surface-container-lowest);
+      border-radius: var(--radius-pass);
+      padding: 28px;
+      display: none;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .cover-letter-card.active {
+      display: flex;
+    }
+
+    .letter-header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .letter-action-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-tonal-primary {
+      height: 44px;
+      padding: 0 20px;
+      border-radius: var(--radius-pill);
+      background-color: var(--md-sys-color-primary);
+      color: #FFFFFF;
+      border: none;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-tonal-secondary {
+      height: 44px;
+      padding: 0 18px;
+      border-radius: var(--radius-pill);
+      background-color: var(--md-sys-color-surface-container-low);
+      color: var(--md-sys-color-primary);
+      border: none;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-tonal-danger {
+      height: 44px;
+      padding: 0 18px;
+      border-radius: var(--radius-pill);
+      background-color: var(--md-sys-color-error-container);
+      color: var(--md-sys-color-on-error-container);
+      border: none;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .letter-body-box {
+      background-color: var(--md-sys-color-surface-container-low);
+      border-radius: 20px;
+      padding: 22px;
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: var(--md-sys-color-on-surface);
+      white-space: pre-wrap;
+    }
+
+    /* ==========================================================================
+       10. SEARCH PILL BAR & RULEBOOK ACTIONS
+       ========================================================================== */
+    .history-filter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .search-pill {
+      height: 48px;
+      border-radius: var(--radius-pill);
+      background-color: var(--md-sys-color-surface-container-lowest);
+      padding: 0 18px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1;
+      min-width: 260px;
+      max-width: 460px;
+    }
+
+    .search-pill input {
+      border: none;
+      background: transparent;
+      outline: none;
+      font-family: inherit;
+      font-size: 14.5px;
+      color: var(--md-sys-color-on-surface);
+      width: 100%;
+    }
+
+    .rulebook-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pin-toggle-pill {
+      height: 38px;
+      padding: 0 14px;
+      border-radius: var(--radius-pill);
+      background-color: var(--md-sys-color-surface-container-low);
+      color: var(--md-sys-color-on-surface-variant);
+      border: none;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pin-toggle-pill.pinned {
+      background-color: var(--md-sys-color-primary);
+      color: var(--md-sys-color-on-primary);
+    }
+
+    /* ==========================================================================
+       11. MD3 DIALOG MODALS & SNACKBAR
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(18, 3, 33, 0.42);
+      backdrop-filter: blur(4px);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .md-dialog-card {
+      background-color: var(--md-sys-color-surface);
+      border-radius: 28px;
+      width: min(500px, 100%);
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      box-shadow: 0 24px 48px rgba(18, 3, 33, 0.24);
+      animation: menuPop 0.25s var(--md-motion-emphasized);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .md-input-field {
+      background-color: var(--md-sys-color-surface-container-lowest);
+      border-radius: 16px;
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .md-input-field label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--md-sys-color-primary);
+    }
+
+    .md-input-field input, .md-input-field select, .md-input-field textarea {
+      border: none;
+      outline: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 14.5px;
+      color: var(--md-sys-color-on-surface);
+      resize: vertical;
+    }
+
+    .md-snackbar {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-90px);
+      background-color: #120321;
+      color: #F7F5FA;
+      padding: 12px 20px;
+      border-radius: var(--radius-pill);
+      font-size: 13.5px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      z-index: 130;
+      box-shadow: 0 10px 28px rgba(18, 3, 33, 0.28);
+      transition: transform 0.3s var(--md-motion-emphasized);
+    }
+
+    .md-snackbar.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ==========================================================================
+       12. RESPONSIVE BREAKPOINTS
+       ========================================================================== */
+    @media (max-width: 820px) {
+      .pass-upload-grid {
+        grid-template-columns: 1fr;
+      }
+      .metrics-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .main-container {
+        padding: 16px 16px 122px;
+      }
+      .floating-wallet-nav {
+        padding: 6px;
+        gap: 4px;
+      }
+      .wallet-nav-tab {
+        padding: 0 12px;
+        font-size: 13px;
+      }
+      .wallet-nav-tab.active {
+        padding: 0 16px;
+        gap: 6px;
+      }
+      .row-main-flex {
+        flex-direction: column;
+      }
+      .row-right-meta {
+        flex-direction: row;
+        align-items: center;
+        width: 100%;
+        justify-content: space-between;
+        padding-left: 56px;
+      }
+      .row-amount-stack {
+        text-align: left;
+      }
+      .policy-proof-drawer, .inline-override-drawer {
+        margin-left: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="main-container">
+    <!-- ====================================================================
+         1. TOP APP BAR & LOCAL PROFILE SWITCHER (WITH EDIT & DELETE)
+         ==================================================================== -->
+    <header class="top-header">
+      <div class="brand-lockup">
+        <div class="wallet-emblem">
+          <span class="ms-icon filled">verified_user</span>
+        </div>
+        <div>
+          <div class="brand-name">ClaimLens</div>
+          <div class="brand-sub">Policy & Invoice Adjudication</div>
+        </div>
+      </div>
+
+      <div class="profile-switcher-wrap">
+        <button class="profile-pill-btn md-interactive" id="profilePillBtn" onclick="toggleProfileMenu()">
+          <div class="profile-avatar" id="activeProfileAvatar">CH</div>
+          <div class="profile-info-text">
+            <div class="profile-title" id="activeProfileName">Default Workspace</div>
+            <div class="profile-sub" id="activeProfileRole">Claims & Policy Workspace</div>
+          </div>
+          <span class="ms-icon" style="color: var(--md-sys-color-on-surface-variant);">expand_more</span>
+        </button>
+
+        <div class="profile-dropdown" id="profileDropdown">
+          <!-- Populated dynamically with profile rows (Select, Edit, Delete) + "+ Create New Profile" -->
+        </div>
+      </div>
+    </header>
+
+    <!-- ====================================================================
+         VIEW 1: AUDIT WORKSPACE (DEFAULT HOME /)
+         ==================================================================== -->
+    <section class="view-section active" id="view-workspace">
+      <div class="page-heading-row">
+        <div>
+          <h1 class="page-title">Audit Workspace</h1>
+          <p class="page-subtitle">Verify itemized bills against your pinned policy rulebook with clause-level proof.</p>
+        </div>
+      </div>
+
+      <!-- Domain Mode Filter Chips -->
+      <div class="domain-chip-row" id="domainChipsRow">
+        <button class="md-domain-chip md-interactive selected" data-domain="Healthcare" onclick="selectDomain('Healthcare')">
+          <span class="ms-icon">check</span>
+          <span>Healthcare</span>
+        </button>
+        <button class="md-domain-chip md-interactive" data-domain="Corporate Expense" onclick="selectDomain('Corporate Expense')">
+          <span class="ms-icon">work</span>
+          <span>Corporate Expense</span>
+        </button>
+        <button class="md-domain-chip md-interactive" data-domain="Vendor Contract" onclick="selectDomain('Vendor Contract')">
+          <span class="ms-icon">domain</span>
+          <span>Vendor Contract</span>
+        </button>
+        <button class="md-domain-chip md-interactive" data-domain="Custom" onclick="selectDomain('Custom')">
+          <span class="ms-icon">tune</span>
+          <span>Custom</span>
+        </button>
+      </div>
+
+      <!-- Tactile Gothic Black (#120321) Hero Pass Card -->
+      <article class="hero-pass-card">
+        <div class="pass-header">
+          <div class="pass-profile-tag">
+            <div class="pass-icon-circle">
+              <span class="ms-icon filled" id="heroDomainIcon">health_and_safety</span>
+            </div>
+            <div>
+              <div style="font-weight: 600; font-size: 16px;" id="heroProfileBanner">Default Workspace</div>
+              <div style="font-size: 12.5px; opacity: 0.85;" id="heroDomainLabel">Healthcare Verification Mode</div>
+            </div>
+          </div>
+
+          <button class="pinned-badge-pill md-interactive" id="pinnedRulebookPill" onclick="navigateTo('rulebooks')" title="Manage pinned rulebook in library">
+            <span class="ms-icon filled" style="font-size: 17px;">push_pin</span>
+            <span id="pinnedRulebookText">No rulebook pinned yet</span>
+          </button>
+        </div>
+
+        <!-- Rulebook & Bill Uploaders -->
+        <div class="pass-upload-grid">
+          <!-- Rulebook Slot -->
+          <div class="pass-slot-card">
+            <div class="slot-label-row">
+              <span>Policy / Contract Rulebook</span>
+              <span id="rulebookSourceTag">Empty Library</span>
+            </div>
+            <div class="slot-file-display">
+              <span class="ms-icon filled" style="color: #E6DDF2;">menu_book</span>
+              <span class="slot-file-name" id="activeRulebookTitle">Select or upload a rulebook</span>
+            </div>
+            <div class="slot-action-pills">
+              <button class="mini-glass-pill md-interactive" onclick="triggerRulebookFileUpload()">
+                <span class="ms-icon" style="font-size: 16px;">upload_file</span>
+                <span>Upload File</span>
+              </button>
+              <button class="mini-glass-pill md-interactive" onclick="openUrlPrompt()">
+                <span class="ms-icon" style="font-size: 16px;">link</span>
+                <span>Policy URL</span>
+              </button>
+              <button class="mini-glass-pill md-interactive" onclick="navigateTo('rulebooks')">
+                <span class="ms-icon" style="font-size: 16px;">bookmarks</span>
+                <span>Library</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Bill / Invoice Slot -->
+          <div class="pass-slot-card">
+            <div class="slot-label-row">
+              <span>Bill / Invoice Document</span>
+              <span>PDF / Image Ready</span>
+            </div>
+            <div class="slot-file-display">
+              <span class="ms-icon filled" style="color: #A8DAB5;">receipt_long</span>
+              <span class="slot-file-name" id="activeBillTitle">No bill selected yet</span>
+            </div>
+            <div class="slot-action-pills">
+              <button class="mini-glass-pill md-interactive" onclick="triggerBillFileUpload()">
+                <span class="ms-icon" style="font-size: 16px;">upload_file</span>
+                <span>Upload Bill</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="pass-cta-row">
+          <div class="pass-cta-buttons">
+            <button class="btn-run-audit md-interactive" onclick="runPolicyAudit()">
+              <span class="ms-icon filled">fact_check</span>
+              <span>Run policy audit</span>
+            </button>
+          </div>
+
+          <span class="pass-helper-note">
+            <span class="ms-icon filled" style="font-size: 18px;">save</span>
+            <span>Auto-saves to active profile's localStorage</span>
+          </span>
+        </div>
+
+        <div class="md-linear-progress" id="auditProgressBar">
+          <div class="md-linear-progress-bar"></div>
+        </div>
+      </article>
+
+      <!-- 4 Summary Metric Cards -->
+      <div class="metrics-grid" id="summaryMetricsGrid">
+        <div class="metric-tonal-card">
+          <span class="metric-label">Total Billed</span>
+          <span class="metric-value" id="metricBilled">₹0</span>
+          <span class="metric-chip" id="metricItemsCount">0 line items</span>
+        </div>
+        <div class="metric-tonal-card">
+          <span class="metric-label">Approved Payout</span>
+          <span class="metric-value green" id="metricApproved">₹0</span>
+          <span class="metric-chip" style="background: var(--md-sys-color-tertiary-container); color: var(--md-sys-color-on-tertiary-container);" id="metricApprovedPct">Ready to audit</span>
+        </div>
+        <div class="metric-tonal-card">
+          <span class="metric-label">Disallowed / Flagged</span>
+          <span class="metric-value red" id="metricDisputed">₹0</span>
+          <span class="metric-chip" style="background: var(--md-sys-color-error-container); color: var(--md-sys-color-on-error-container);" id="metricFlaggedCount">0 flagged items</span>
+        </div>
+        <div class="metric-tonal-card highlight">
+          <span class="metric-label">Policy Match Score</span>
+          <span class="metric-value" id="metricSavings">—</span>
+          <span class="metric-chip" style="background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container);" id="metricSavingsSub">₹0 saved</span>
+        </div>
+      </div>
+
+      <!-- Result Tabs Toolbar -->
+      <div class="results-toolbar">
+        <div class="segmented-pill-group" role="tablist">
+          <button class="segment-btn md-interactive active" id="tabBtnBreakdown" onclick="switchResultTab('breakdown')">
+            <span class="ms-icon" style="font-size: 19px;">format_list_bulleted</span>
+            <span>Line-by-Line Audit</span>
+          </button>
+          <button class="segment-btn md-interactive" id="tabBtnLetter" onclick="switchResultTab('letter')">
+            <span class="ms-icon" style="font-size: 19px;">mail</span>
+            <span>Formal Cover Letter</span>
+          </button>
+        </div>
+
+        <span style="font-size: 13px; color: var(--md-sys-color-on-surface-variant); font-weight: 500;" id="activeAuditMetaLabel">
+          No audit active yet
+        </span>
+      </div>
+
+      <!-- Tab A: Line-by-Line Audit (Google Wallet Grouped List Rows) -->
+      <div class="md-grouped-list" id="lineByLineContainer">
+        <!-- Populated dynamically -->
+      </div>
+
+      <!-- Tab B: Formal Cover Letter -->
+      <div class="cover-letter-card" id="coverLetterContainer">
+        <div class="letter-header-bar">
+          <div>
+            <div style="font-weight: 600; font-size: 16px;">Formal Dispute & Reimbursement Cover Letter</div>
+            <div style="font-size: 13px; color: var(--md-sys-color-on-surface-variant);">Dynamically synchronized with line-item statuses and human overrides</div>
+          </div>
+          <div class="letter-action-group">
+            <button class="btn-tonal-secondary md-interactive" onclick="downloadCoverLetterTxt()">
+              <span class="ms-icon" style="font-size: 18px;">download</span>
+              <span>Download .txt</span>
+            </button>
+            <button class="btn-tonal-primary md-interactive" onclick="copyCoverLetter()">
+              <span class="ms-icon" style="font-size: 18px;">content_copy</span>
+              <span>Copy letter</span>
+            </button>
+          </div>
+        </div>
+        <div class="letter-body-box" id="coverLetterText"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         VIEW 2: SAVED AUDITS (/history)
+         ==================================================================== -->
+    <section class="view-section" id="view-history">
+      <div class="page-heading-row">
+        <div>
+          <h1 class="page-title">Saved Audits</h1>
+          <p class="page-subtitle" id="historyProfileSubtitle">History isolated strictly to Default Workspace (localStorage)</p>
+        </div>
+      </div>
+
+      <div class="history-filter-bar">
+        <div class="search-pill">
+          <span class="ms-icon" style="color: var(--md-sys-color-on-surface-variant);">search</span>
+          <input type="text" id="historySearchInput" placeholder="Search saved audits by patient, bill, or policy..." oninput="renderHistoryView()" />
+        </div>
+      </div>
+
+      <div class="md-grouped-list" id="savedAuditsList">
+        <!-- Populated dynamically from active profile's localStorage -->
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         VIEW 3: RULEBOOK LIBRARY (/rulebooks)
+         ==================================================================== -->
+    <section class="view-section" id="view-rulebooks">
+      <div class="page-heading-row">
+        <div>
+          <h1 class="page-title">Rulebook Library</h1>
+          <p class="page-subtitle" id="rulebooksProfileSubtitle">Saved policies and contracts for Default Workspace</p>
+        </div>
+
+        <button class="btn-tonal-primary md-interactive" onclick="openRulebookFormModal(null)">
+          <span class="ms-icon" style="font-size: 20px;">add</span>
+          <span>+ Add New Rulebook</span>
+        </button>
+      </div>
+
+      <div class="md-grouped-list" id="rulebookLibraryList">
+        <!-- Populated dynamically from active profile's localStorage -->
+      </div>
+    </section>
+  </div>
+
+  <!-- ======================================================================
+       2. EXPANDING FLOATING BOTTOM-CENTER GOOGLE WALLET PILL NAVBAR
+       Inactive tabs show ICON ONLY; active tab expands to ICON + TEXT
+       ====================================================================== -->
+  <nav class="floating-wallet-nav" aria-label="Google Wallet Style Bottom Navigation">
+    <button class="wallet-nav-tab md-interactive active" data-route="workspace" onclick="navigateTo('workspace')" aria-label="Audit Workspace">
+      <span class="ms-icon filled">fact_check</span>
+      <span class="nav-tab-expandable">
+        <span>Audit Workspace</span>
+      </span>
+    </button>
+
+    <button class="wallet-nav-tab md-interactive" data-route="history" onclick="navigateTo('history')" aria-label="Saved Audits">
+      <span class="ms-icon">history</span>
+      <span class="nav-tab-expandable">
+        <span>Saved Audits</span>
+        <span class="nav-count-badge" id="historyCountBadge">2</span>
+      </span>
+    </button>
+
+    <button class="wallet-nav-tab md-interactive" data-route="rulebooks" onclick="navigateTo('rulebooks')" aria-label="Rulebooks">
+      <span class="ms-icon">menu_book</span>
+      <span class="nav-tab-expandable">
+        <span>Rulebooks</span>
+      </span>
+    </button>
+  </nav>
+
+  <!-- ======================================================================
+       MD3 MODAL A: CREATE OR EDIT LOCAL PROFILE
+       ====================================================================== -->
+  <div class="modal-backdrop" id="profileFormModalBackdrop" onclick="if(event.target===this) closeProfileFormModal()">
+    <div class="md-dialog-card">
+      <div style="display: flex; align-items: center; justify-content: space-between;">
+        <div style="font-size: 19px; font-weight: 600;" id="profileModalTitle">Create New Local Profile</div>
+        <button class="btn-tonal-secondary md-interactive" style="width: 38px; height: 38px; padding: 0; justify-content: center;" onclick="closeProfileFormModal()">
+          <span class="ms-icon">close</span>
+        </button>
+      </div>
+
+      <div style="font-size: 13.5px; color: var(--md-sys-color-on-surface-variant);" id="profileModalSubtitle">
+        Creates an isolated workspace in localStorage with its own audit history and rulebook library.
+      </div>
+
+      <div class="md-input-field">
+        <label>Profile Name *</label>
+        <input type="text" id="profileFormNameInput" placeholder="e.g., Apollo Billing Desk" />
+      </div>
+
+      <div class="md-input-field">
+        <label>Role / Workspace Subtitle</label>
+        <input type="text" id="profileFormRoleInput" placeholder="e.g., Inpatient Claims Team" />
+      </div>
+
+      <div class="md-input-field">
+        <label>Default Audit Domain</label>
+        <select id="profileFormDomainInput">
+          <option value="Healthcare">Healthcare</option>
+          <option value="Corporate Expense">Corporate Expense</option>
+          <option value="Vendor Contract">Vendor Contract</option>
+          <option value="Custom">Custom</option>
+        </select>
+      </div>
+
+      <div style="display: flex; align-items: center; justify-content: flex-end; gap: 10px; margin-top: 4px;">
+        <button class="btn-tonal-secondary md-interactive" onclick="closeProfileFormModal()">
+          <span>Cancel</span>
+        </button>
+        <button class="btn-tonal-primary md-interactive" onclick="saveProfileForm()">
+          <span class="ms-icon" style="font-size: 18px;" id="profileModalSubmitIcon">person_add</span>
+          <span id="profileModalSubmitLabel">Create & Switch</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MD3 MODAL B: ADD OR EDIT / CUSTOMIZE RULEBOOK
+       ====================================================================== -->
+  <div class="modal-backdrop" id="rulebookModalBackdrop" onclick="if(event.target===this) closeRulebookFormModal()">
+    <div class="md-dialog-card">
+      <div style="display: flex; align-items: center; justify-content: space-between;">
+        <div style="font-size: 19px; font-weight: 600;" id="rulebookModalTitle">Add Rulebook to Profile</div>
+        <button class="btn-tonal-secondary md-interactive" style="width: 38px; height: 38px; padding: 0; justify-content: center;" onclick="closeRulebookFormModal()">
+          <span class="ms-icon">close</span>
+        </button>
+      </div>
+
+      <div class="md-input-field">
+        <label>Rulebook / Policy Name *</label>
+        <input type="text" id="rulebookFormName" placeholder="e.g., HDFC Ergo Optima Secure 2026" />
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr 130px; gap: 10px;">
+        <div class="md-input-field">
+          <label>Domain Category</label>
+          <select id="rulebookFormDomain">
+            <option value="Healthcare">Healthcare</option>
+            <option value="Corporate Expense">Corporate Expense</option>
+            <option value="Vendor Contract">Vendor Contract</option>
+            <option value="Custom">Custom</option>
+          </select>
+        </div>
+
+        <div class="md-input-field">
+          <label>Version Tag</label>
+          <input type="text" id="rulebookFormVersion" placeholder="v2026.1" />
+        </div>
+      </div>
+
+      <div class="md-input-field">
+        <label>Policy URL or PDF Filename</label>
+        <input type="text" id="rulebookFormSource" placeholder="https://insurer.com/policy-2026.pdf or Policy.pdf" />
+      </div>
+
+      <div class="md-input-field">
+        <label>Custom Policy Clauses / Adjudication Notes</label>
+        <textarea id="rulebookFormCustomNotes" rows="3" placeholder="e.g., Room rent capped at ₹3,500/day; PPE & admission kits excluded under Annexure B."></textarea>
+      </div>
+
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 4px; flex-wrap: wrap;">
+        <button class="btn-tonal-secondary md-interactive" onclick="simulatePdfSelect()">
+          <span class="ms-icon" style="font-size: 18px;">upload_file</span>
+          <span>Attach File</span>
+        </button>
+
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <button class="btn-tonal-secondary md-interactive" onclick="closeRulebookFormModal()">
+            <span>Cancel</span>
+          </button>
+          <button class="btn-tonal-primary md-interactive" onclick="saveRulebookForm()">
+            <span class="ms-icon" style="font-size: 18px;">check</span>
+            <span id="rulebookModalSaveLabel">Save to Profile</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MD3 MODAL C: CONFIRM DELETE DIALOG
+       ====================================================================== -->
+  <div class="modal-backdrop" id="confirmDeleteModalBackdrop" onclick="if(event.target===this) closeConfirmDeleteModal()">
+    <div class="md-dialog-card" style="width: min(420px, 100%);">
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <div class="row-status-icon flagged" style="margin-top: 0;">
+          <span class="ms-icon filled">delete_forever</span>
+        </div>
+        <div style="font-size: 18px; font-weight: 600;" id="confirmDeleteTitle">Confirm Deletion</div>
+      </div>
+
+      <div style="font-size: 14px; color: var(--md-sys-color-on-surface-variant);" id="confirmDeleteMessage">
+        Are you sure you want to remove this item?
+      </div>
+
+      <div style="display: flex; align-items: center; justify-content: flex-end; gap: 10px; margin-top: 4px;">
+        <button class="btn-tonal-secondary md-interactive" onclick="closeConfirmDeleteModal()">
+          <span>Cancel</span>
+        </button>
+        <button class="btn-tonal-danger md-interactive" id="confirmDeleteProceedBtn">
+          <span class="ms-icon" style="font-size: 18px;">delete</span>
+          <span>Delete</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden file inputs for realistic document selection -->
+  <input type="file" id="hiddenBillInput" accept=".pdf,.png,.jpg,.jpeg" style="display: none;" onchange="handleRealBillFile(event)" />
+  <input type="file" id="hiddenRulebookInput" accept=".pdf,.txt,.png,.jpg,.jpeg" style="display: none;" onchange="handleRealRulebookFile(event)" />
+
+  <!-- MD3 Snackbar Toast -->
+  <div class="md-snackbar" id="mdSnackbar">
+    <span class="ms-icon filled" style="color: #E6DDF2; font-size: 20px;">check_circle</span>
+    <span id="snackbarMsg">Ready</span>
+  </div>
+
+  <script>
+    const API_BASE_URL = (
+      window.location.hostname === 'localhost'
+      || window.location.hostname === '127.0.0.1'
+      || window.location.protocol === 'file:'
+    )
+      ? 'http://127.0.0.1:8000'
+      : 'https://YOUR-BACKEND-URL.onrender.com';
+
+    // ========================================================================
+    // 1. LOCALSTORAGE PROFILE & DEFAULT WORKSPACE
+    // ========================================================================
+    const STORAGE_KEY = 'claimlens_md3_profiles_v4';
+
+    const DEFAULT_DATA = {
+      activeProfileId: 'default',
+      profiles: {
+        default: {
+          id: 'default',
+          name: 'Default Workspace',
+          initials: 'DW',
+          role: 'Claims & Policy Workspace',
+          defaultDomain: 'Healthcare',
+          pinnedRulebookId: null,
+          rulebooks: [],
+          audits: []
+        }
+      }
+    };
+
+    let appState = loadAppState();
+    let currentDomain = 'Healthcare';
+    let currentAuditObject = null;
+    let selectedBillFile = null;
+    let selectedRulebookFile = null;
+    let selectedRulebookId = null;
+    let activeRulebookId = null;
+    let rulebookFileSelectionForModal = false;
+    let modalRulebookFile = null;
+    let modalRulebookText = '';
+    let modalRulebookClauses = 0;
+    let modalPreviousRulebookFile = null;
+    let modalPreviousRulebookId = null;
+    let rulebookModalSaveCompleted = false;
+
+    // Modal edit state trackers
+    let editingProfileId = null;
+    let editingRulebookId = null;
+
+    // Track which row drawers are currently expanded
+    let openProofRows = new Set();
+    let openOverrideRows = new Set();
+
+    function formatINR(num) {
+      const safe = Math.max(0, Math.round(Number(num) || 0));
+      return '₹' + safe.toLocaleString('en-IN');
+    }
+
+    function computeInitials(name) {
+      const words = name.trim().split(/\s+/).filter(Boolean);
+      return (words.length >= 2
+        ? words[0][0] + words[1][0]
+        : name.trim().slice(0, 2)
+      ).toUpperCase() || 'CL';
+    }
+
+    function escapeHtml(value) {
+      return String(value ?? '').replace(/[&<>"']/g, character => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      })[character]);
+    }
+
+    function loadAppState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.profiles && parsed.activeProfileId && parsed.profiles[parsed.activeProfileId]) {
+            let removedLegacyDemoData = false;
+            Object.values(parsed.profiles).forEach(profile => {
+              const isDemoRulebook = rulebook =>
+                String(rulebook.title || '').trim().toLowerCase() === 'sample policy';
+              const removedRulebookIds = new Set(
+                (profile.rulebooks || []).filter(isDemoRulebook).map(rulebook => rulebook.id)
+              );
+              const originalRulebookCount = (profile.rulebooks || []).length;
+              profile.rulebooks = (profile.rulebooks || []).filter(rulebook => !isDemoRulebook(rulebook));
+              const originalAuditCount = (profile.audits || []).length;
+              profile.audits = (profile.audits || []).filter(audit =>
+                String(audit.billName || '').trim().toLowerCase() !== 'sample_hospital_bill.pdf'
+                && String(audit.rulebookTitle || '').trim().toLowerCase() !== 'sample policy'
+              );
+              if (profile.pinnedRulebookId && removedRulebookIds.has(profile.pinnedRulebookId)) {
+                profile.pinnedRulebookId = profile.rulebooks[0] ? profile.rulebooks[0].id : null;
+              }
+              if (
+                profile.rulebooks.length !== originalRulebookCount
+                || profile.audits.length !== originalAuditCount
+              ) {
+                removedLegacyDemoData = true;
+              }
+            });
+            if (removedLegacyDemoData) {
+              saveAppState(parsed);
+            }
+            return parsed;
+          }
+        }
+      } catch (e) {
+        console.warn('localStorage fallback:', e);
+      }
+      saveAppState(DEFAULT_DATA);
+      return JSON.parse(JSON.stringify(DEFAULT_DATA));
+    }
+
+    function saveAppState(state = appState) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        return true;
+      } catch (e) {
+        console.warn('Unable to persist to localStorage:', e);
+        return false;
+      }
+    }
+
+    function getActiveProfile() {
+      return appState.profiles[appState.activeProfileId] || Object.values(appState.profiles)[0];
+    }
+
+    // ========================================================================
+    // 2. INITIALIZATION & PROFILE SWITCHING / EDITING / DELETING
+    // ========================================================================
+    function initApp() {
+      syncProfileUI(true);
+      attachRipples();
+    }
+
+    function syncProfileUI(resetAuditToLatest = false) {
+      const profile = getActiveProfile();
+      const allProfiles = Object.values(appState.profiles);
+      const canDeleteProfile = allProfiles.length > 1;
+
+      // Header Profile Pill
+      document.getElementById('activeProfileAvatar').textContent = profile.initials;
+      document.getElementById('activeProfileName').textContent = profile.name;
+      document.getElementById('activeProfileRole').textContent = profile.role;
+
+      // Render Profile Dropdown Options with Edit + Delete icons & "+ Create New Profile"
+      const dropdown = document.getElementById('profileDropdown');
+      const profileButtonsHtml = allProfiles.map(p => `
+        <div class="profile-option-row ${p.id === profile.id ? 'active' : ''}">
+          <button class="profile-select-area md-interactive" onclick="switchProfile('${p.id}')">
+            <div class="profile-avatar">${escapeHtml(p.initials)}</div>
+            <div style="flex: 1; min-width: 0;">
+              <div style="font-size: 13.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${escapeHtml(p.name)}</div>
+              <div style="font-size: 11.5px; opacity: 0.78;">${p.audits.length} audits • ${p.rulebooks.length} rulebooks</div>
+            </div>
+          </button>
+          <div class="profile-row-actions">
+            <button class="icon-circle-btn md-interactive" title="Rename / Edit Profile" onclick="event.stopPropagation(); openProfileFormModal('${p.id}')">
+              <span class="ms-icon" style="font-size: 16px;">edit</span>
+            </button>
+            <button class="icon-circle-btn danger md-interactive" title="${canDeleteProfile ? 'Delete Profile' : 'Cannot delete last profile'}" ${canDeleteProfile ? '' : 'disabled'} onclick="event.stopPropagation(); promptDeleteProfile('${p.id}')">
+              <span class="ms-icon" style="font-size: 16px;">delete</span>
+            </button>
+          </div>
+        </div>
+      `).join('');
+
+      dropdown.innerHTML = `
+        ${profileButtonsHtml}
+        <button class="create-profile-action md-interactive" onclick="openProfileFormModal(null)">
+          <span class="ms-icon filled" style="font-size: 20px;">add_circle</span>
+          <span>+ Create New Profile</span>
+        </button>
+      `;
+
+      // Sync Domain & Pinned Rulebook
+      currentDomain = profile.defaultDomain || 'Healthcare';
+      updateDomainChipsUI();
+
+      const pinnedRb = profile.rulebooks.find(r => r.id === activeRulebookId)
+        || profile.rulebooks.find(r => r.id === profile.pinnedRulebookId)
+        || profile.rulebooks[0];
+      if (pinnedRb) {
+        activeRulebookId = pinnedRb.id;
+        document.getElementById('pinnedRulebookText').textContent = `Pinned: ${pinnedRb.title}`;
+        document.getElementById('activeRulebookTitle').textContent = pinnedRb.title;
+        document.getElementById('rulebookSourceTag').textContent = pinnedRb.id === profile.pinnedRulebookId ? 'Pinned Default' : pinnedRb.sourceType;
+      } else {
+        activeRulebookId = null;
+        document.getElementById('pinnedRulebookText').textContent = 'No rulebook pinned yet';
+        document.getElementById('activeRulebookTitle').textContent = 'Select or upload a rulebook';
+        document.getElementById('rulebookSourceTag').textContent = 'Empty Library';
+      }
+
+      document.getElementById('heroProfileBanner').textContent = profile.name;
+      document.getElementById('historyProfileSubtitle').textContent = `History isolated strictly to ${profile.name} (localStorage)`;
+      document.getElementById('rulebooksProfileSubtitle').textContent = `Saved policy and contract rulebooks for ${profile.name}`;
+      document.getElementById('historyCountBadge').textContent = profile.audits.length;
+
+      if (resetAuditToLatest) {
+        if (profile.audits.length > 0) {
+          loadAuditIntoWorkspace(profile.audits[0], false);
+        } else {
+          renderEmptyWorkspaceState(profile);
+        }
+      }
+
+      renderHistoryView();
+      renderRulebooksView();
+    }
+
+    function renderEmptyWorkspaceState(profile) {
+      currentAuditObject = null;
+      openProofRows.clear();
+      openOverrideRows.clear();
+      document.getElementById('activeBillTitle').textContent = 'No bill selected yet';
+      document.getElementById('activeAuditMetaLabel').textContent = `Profile: ${profile.name} — Upload a bill and select a rulebook to run an audit`;
+
+      document.getElementById('metricBilled').textContent = '₹0';
+      document.getElementById('metricItemsCount').textContent = '0 line items';
+      document.getElementById('metricApproved').textContent = '₹0';
+      document.getElementById('metricApprovedPct').textContent = 'Ready to audit';
+      document.getElementById('metricDisputed').textContent = '₹0';
+      document.getElementById('metricFlaggedCount').textContent = '0 flagged items';
+      document.getElementById('metricSavings').textContent = '—';
+      document.getElementById('metricSavingsSub').textContent = '₹0 saved';
+
+      document.getElementById('lineByLineContainer').innerHTML = `
+        <div class="md-group-row" style="align-items: center; text-align: center; padding: 36px 24px;">
+          <div class="row-status-icon neutral" style="margin: 0 auto;">
+            <span class="ms-icon filled">fact_check</span>
+          </div>
+          <div class="row-main-title">Workspace Ready for ${escapeHtml(profile.name)}</div>
+          <div class="row-explanation" style="max-width: 440px;">
+            Upload a real bill and policy rulebook, then run a policy audit to generate a verifiable result.
+          </div>
+        </div>
+      `;
+
+      document.getElementById('coverLetterText').textContent = `No audit active yet for ${profile.name}. Upload a bill and select a policy rulebook to generate a formal dispute and reimbursement cover letter.`;
+    }
+
+    function toggleProfileMenu() {
+      document.getElementById('profileDropdown').classList.toggle('open');
+    }
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.profile-switcher-wrap')) {
+        document.getElementById('profileDropdown').classList.remove('open');
+      }
+    });
+
+    function switchProfile(profileId) {
+      appState.activeProfileId = profileId;
+      activeRulebookId = null;
+      saveAppState();
+      document.getElementById('profileDropdown').classList.remove('open');
+      syncProfileUI(true);
+      showSnackbar(`Switched profile to ${getActiveProfile().name}`);
+    }
+
+    function openProfileFormModal(profileId = null) {
+      document.getElementById('profileDropdown').classList.remove('open');
+      editingProfileId = profileId;
+
+      if (profileId && appState.profiles[profileId]) {
+        const p = appState.profiles[profileId];
+        document.getElementById('profileModalTitle').textContent = 'Edit Local Profile';
+        document.getElementById('profileModalSubtitle').textContent = 'Update the profile name, role subtitle, or default audit domain.';
+        document.getElementById('profileFormNameInput').value = p.name;
+        document.getElementById('profileFormRoleInput').value = p.role;
+        document.getElementById('profileFormDomainInput').value = p.defaultDomain || 'Healthcare';
+        document.getElementById('profileModalSubmitIcon').textContent = 'check';
+        document.getElementById('profileModalSubmitLabel').textContent = 'Save Changes';
+      } else {
+        document.getElementById('profileModalTitle').textContent = 'Create New Local Profile';
+        document.getElementById('profileModalSubtitle').textContent = 'Creates an isolated workspace in localStorage with its own audit history and rulebook library.';
+        document.getElementById('profileFormNameInput').value = '';
+        document.getElementById('profileFormRoleInput').value = '';
+        document.getElementById('profileFormDomainInput').value = 'Healthcare';
+        document.getElementById('profileModalSubmitIcon').textContent = 'person_add';
+        document.getElementById('profileModalSubmitLabel').textContent = 'Create & Switch';
+      }
+
+      document.getElementById('profileFormModalBackdrop').classList.add('open');
+      setTimeout(() => document.getElementById('profileFormNameInput').focus(), 60);
+    }
+
+    function closeProfileFormModal() {
+      editingProfileId = null;
+      document.getElementById('profileFormModalBackdrop').classList.remove('open');
+    }
+
+    function saveProfileForm() {
+      const name = document.getElementById('profileFormNameInput').value.trim();
+      const role = document.getElementById('profileFormRoleInput').value.trim() || 'Claims & Policy Workspace';
+      const defaultDomain = document.getElementById('profileFormDomainInput').value;
+
+      if (!name) {
+        showSnackbar('Please enter a profile name');
+        return;
+      }
+
+      const initials = computeInitials(name);
+
+      if (editingProfileId && appState.profiles[editingProfileId]) {
+        const target = appState.profiles[editingProfileId];
+        target.name = name;
+        target.initials = initials;
+        target.role = role;
+        target.defaultDomain = defaultDomain;
+
+        if (currentAuditObject && editingProfileId === appState.activeProfileId) {
+          currentAuditObject.coverLetterFromApi = false;
+          recalculateAuditMetricsAndLetter(currentAuditObject);
+        }
+
+        saveAppState();
+        closeProfileFormModal();
+        syncProfileUI(false);
+        if (currentAuditObject) renderMetricsAndItems(currentAuditObject);
+        showSnackbar(`Updated profile "${name}"`);
+      } else {
+        const newId = 'profile-' + Date.now();
+        appState.profiles[newId] = {
+          id: newId,
+          name,
+          initials,
+          role,
+          defaultDomain,
+          pinnedRulebookId: null,
+          rulebooks: [],
+          audits: []
+        };
+
+        appState.activeProfileId = newId;
+        saveAppState();
+        closeProfileFormModal();
+        syncProfileUI(true);
+        showSnackbar(`Created & switched to profile "${name}"`);
+      }
+    }
+
+    function promptDeleteProfile(profileId) {
+      document.getElementById('profileDropdown').classList.remove('open');
+      const allKeys = Object.keys(appState.profiles);
+      if (allKeys.length <= 1) {
+        showSnackbar('At least one local profile must remain');
+        return;
+      }
+
+      const target = appState.profiles[profileId];
+      if (!target) return;
+
+      openConfirmDeleteModal(
+        `Delete "${target.name}"?`,
+        `This will permanently remove "${target.name}" along with its ${target.audits.length} saved audit(s) and ${target.rulebooks.length} rulebook(s) from localStorage.`,
+        () => {
+          delete appState.profiles[profileId];
+          if (appState.activeProfileId === profileId) {
+            appState.activeProfileId = Object.keys(appState.profiles)[0];
+          }
+          saveAppState();
+          syncProfileUI(true);
+          showSnackbar(`Deleted profile "${target.name}"`);
+        }
+      );
+    }
+
+    // ========================================================================
+    // 3. EXPANDING FLOATING BOTTOM-CENTER NAVIGATION ROUTER
+    // ========================================================================
+    function navigateTo(route) {
+      document.querySelectorAll('.wallet-nav-tab').forEach(btn => {
+        const isTarget = btn.getAttribute('data-route') === route;
+        btn.classList.toggle('active', isTarget);
+        const icon = btn.querySelector('.ms-icon');
+        if (icon) icon.classList.toggle('filled', isTarget);
+      });
+
+      document.querySelectorAll('.view-section').forEach(sec => sec.classList.remove('active'));
+      const targetSec = document.getElementById(`view-${route}`);
+      if (targetSec) targetSec.classList.add('active');
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ========================================================================
+    // 4. AUDIT WORKSPACE LOGIC (DOMAIN CHIPS, UPLOADERS, RUN AUDIT, OVERRIDES)
+    // ========================================================================
+    function selectDomain(domain) {
+      currentDomain = domain;
+      updateDomainChipsUI();
+    }
+
+    function updateDomainChipsUI() {
+      const iconMap = {
+        'Healthcare': 'health_and_safety',
+        'Corporate Expense': 'work',
+        'Vendor Contract': 'domain',
+        'Custom': 'tune'
+      };
+
+      document.querySelectorAll('#domainChipsRow .md-domain-chip').forEach(chip => {
+        const d = chip.getAttribute('data-domain');
+        const selected = d === currentDomain;
+        chip.classList.toggle('selected', selected);
+        const icon = chip.querySelector('.ms-icon');
+        icon.textContent = selected ? 'check' : (iconMap[d] || 'description');
+      });
+
+      document.getElementById('heroDomainIcon').textContent = iconMap[currentDomain] || 'verified_user';
+      document.getElementById('heroDomainLabel').textContent = `${currentDomain} Verification Mode`;
+    }
+
+    function triggerBillFileUpload() {
+      const input = document.getElementById('hiddenBillInput');
+      input.value = '';
+      input.click();
+    }
+
+    function handleRealBillFile(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      selectedBillFile = file;
+      document.getElementById('activeBillTitle').textContent = file.name;
+      showSnackbar(`Loaded bill: ${file.name}`);
+    }
+
+    function triggerRulebookFileUpload() {
+      const input = document.getElementById('hiddenRulebookInput');
+      input.value = '';
+      input.oncancel = () => { rulebookFileSelectionForModal = false; };
+      input.click();
+    }
+
+    async function handleRealRulebookFile(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const uploadForModal = rulebookFileSelectionForModal;
+      rulebookFileSelectionForModal = false;
+      showSnackbar(`Extracting rulebook: ${file.name}...`);
+      let extractedPolicy;
+      try {
+        extractedPolicy = await extractPolicyFile(file);
+      } catch (error) {
+        showSnackbar(error.message || 'Unable to extract policy text from this file');
+        return;
+      }
+      selectedRulebookFile = file;
+
+      if (uploadForModal) {
+        modalRulebookFile = file;
+        modalRulebookText = extractedPolicy.text;
+        modalRulebookClauses = Number(extractedPolicy.clauses_estimated);
+        selectedRulebookId = null;
+        document.getElementById('rulebookFormSource').value = file.name;
+        if (!document.getElementById('rulebookFormName').value.trim()) {
+          document.getElementById('rulebookFormName').value = file.name.replace(/\.[^/.]+$/, '').replace(/[_-]+/g, ' ');
+        }
+        showSnackbar(`Attached rulebook file: ${file.name}`);
+        return;
+      }
+
+      const profile = getActiveProfile();
+      const title = file.name.replace(/\.[^/.]+$/, '').replace(/[_-]+/g, ' ');
+      const newRb = {
+        id: 'rb-' + Date.now(),
+        title,
+        domain: currentDomain,
+        version: 'v1.0',
+        source: file.name,
+        sourceType: file.name.toLowerCase().endsWith('.txt')
+          ? 'TXT'
+          : (/\.(png|jpe?g)$/i.test(file.name) ? 'Image' : 'PDF'),
+        clauses: Number(extractedPolicy.clauses_estimated),
+        customNotes: '',
+        policyText: extractedPolicy.text
+      };
+      profile.rulebooks.unshift(newRb);
+      profile.pinnedRulebookId = newRb.id;
+      activeRulebookId = newRb.id;
+      selectedRulebookId = newRb.id;
+      saveAppState();
+      syncProfileUI(false);
+      showSnackbar(`Uploaded rulebook: ${file.name} (${newRb.clauses} clauses indexed)`);
+    }
+
+    function openUrlPrompt() {
+      openRulebookFormModal(null);
+      setTimeout(() => document.getElementById('rulebookFormSource').focus(), 60);
+    }
+
+    async function fetchPolicyUrl(url) {
+      const response = await fetch(`${API_BASE_URL}/fetch-policy-url`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ url })
+      });
+      const result = await response.json();
+      if (!response.ok) {
+        throw new Error(result.detail || `Policy URL request failed (${response.status})`);
+      }
+      if (!result.text || !Number.isFinite(Number(result.clauses_estimated))) {
+        throw new Error('The backend did not return extracted policy text and a clause estimate.');
+      }
+      return result;
+    }
+
+    async function extractPolicyFile(file) {
+      const formData = new FormData();
+      formData.append('policy_file', file);
+      const response = await fetch(`${API_BASE_URL}/extract-policy-file`, {
+        method: 'POST',
+        body: formData
+      });
+      const result = await response.json();
+      if (!response.ok) {
+        throw new Error(result.detail || `Policy file request failed (${response.status})`);
+      }
+      if (!result.text || !Number.isFinite(Number(result.clauses_estimated))) {
+        throw new Error('The backend did not return extracted policy text and a clause estimate.');
+      }
+      return result;
+    }
+
+    async function runPolicyAudit() {
+      if (!selectedBillFile) {
+        showSnackbar('Upload a bill and rulebook before running an audit');
+        return;
+      }
+
+      const profile = getActiveProfile();
+      const rulebook = profile.rulebooks.find(item => item.id === activeRulebookId)
+        || profile.rulebooks.find(item => item.id === profile.pinnedRulebookId);
+      if (!rulebook) {
+        showSnackbar('Upload a bill and select or add a rulebook first');
+        return;
+      }
+
+      const hasUploadedRulebook = Boolean(
+        selectedRulebookFile && selectedRulebookId === rulebook.id && selectedRulebookFile.name === rulebook.source
+      );
+      const hasPolicyText = Boolean(rulebook.policyText && rulebook.policyText.trim());
+      const hasPolicyUrl = /^https?:\/\//i.test(rulebook.source || '');
+      const hasCustomNotes = Boolean(rulebook.customNotes && rulebook.customNotes.trim());
+      if (!hasUploadedRulebook && !hasPolicyText && !hasPolicyUrl && !hasCustomNotes) {
+        showSnackbar('Upload a bill and add a real rulebook file, policy URL, or custom policy text first');
+        return;
+      }
+
+      const progress = document.getElementById('auditProgressBar');
+      progress.classList.add('active');
+      showSnackbar('Auditing bill against the selected policy...');
+
+      try {
+        const formData = new FormData();
+        formData.append('bill_file', selectedBillFile);
+        if (hasUploadedRulebook) formData.append('policy_file', selectedRulebookFile);
+        if (hasPolicyText) {
+          formData.append('policy_text', rulebook.policyText);
+        } else if (hasPolicyUrl) {
+          formData.append('policy_url', rulebook.source);
+        }
+        formData.append('audit_mode', currentDomain);
+        formData.append('custom_notes', hasCustomNotes ? rulebook.customNotes : '');
+        formData.append('profile_name', profile.name || 'Default Workspace');
+
+        const response = await fetch(`${API_BASE_URL}/audit`, {
+          method: 'POST',
+          body: formData
+        });
+        const result = await response.json();
+        if (!response.ok) {
+          throw new Error(result.detail || `Audit request failed (${response.status})`);
+        }
+        if (!Array.isArray(result.items)) {
+          throw new Error('The backend returned an invalid audit response.');
+        }
+
+        const newAudit = {
+          id: 'aud-' + Date.now(),
+          date: 'Just now',
+          domain: result.domain,
+          billName: selectedBillFile.name,
+          patientOrRef: result.patientOrRef,
+          rulebookTitle: rulebook.title,
+          totalBilledNum: result.totalBilledNum,
+          approvedNum: result.approvedNum,
+          disputedNum: result.disputedNum,
+          items: result.items.map((item, index) => ({
+            ...item,
+            id: 'item-' + Date.now() + '-' + index
+          })),
+          coverLetter: result.coverLetter,
+          coverLetterFromApi: true
+        };
+
+        profile.audits.unshift(newAudit);
+        const auditPersisted = saveAppState();
+        loadAuditIntoWorkspace(newAudit, true);
+        renderHistoryView();
+        document.getElementById('historyCountBadge').textContent = profile.audits.length;
+        showSnackbar(auditPersisted
+          ? `Audit complete & saved to ${profile.name}`
+          : `Audit complete, but browser storage could not save it`);
+      } catch (error) {
+        showSnackbar(error.message || 'Audit failed. Check that the backend is running.');
+      } finally {
+        progress.classList.remove('active');
+      }
+    }
+
+    function recalculateAuditMetricsAndLetter(audit) {
+      if (!audit) return;
+      if (audit.coverLetterFromApi) return;
+      const profile = getActiveProfile();
+
+      let totalBilled = 0;
+      let totalApproved = 0;
+
+      audit.items.forEach(item => {
+        const billed = Math.max(0, Number(item.billedNum) || 0);
+        let approved = Math.max(0, Math.min(billed, Number(item.approvedNum) || 0));
+
+        if (item.status === 'approved') {
+          approved = billed;
+          item.approvedNum = billed;
+        } else if (item.status === 'flagged') {
+          approved = 0;
+          item.approvedNum = 0;
+        } else {
+          item.approvedNum = approved;
+        }
+
+        totalBilled += billed;
+        totalApproved += approved;
+      });
+
+      const totalDisputed = Math.max(0, totalBilled - totalApproved);
+      audit.totalBilledNum = totalBilled;
+      audit.approvedNum = totalApproved;
+      audit.disputedNum = totalDisputed;
+      if (!audit.coverLetterFromApi) {
+        audit.coverLetter = generateDynamicCoverLetter(profile.name, audit);
+      }
+    }
+
+    function generateDynamicCoverLetter(profileName, audit) {
+      const disputedLines = audit.items
+        .filter(i => i.status !== 'approved' || i.approvedNum < i.billedNum)
+        .map((i, idx) => {
+          const diff = Math.max(0, i.billedNum - i.approvedNum);
+          const statusTag = i.status === 'flagged' ? 'Flagged / Disallowed' : 'Partially Covered';
+          return `  ${idx + 1}. ${i.item} (${i.clause}) — [${statusTag}]\n     Billed: ${formatINR(i.billedNum)} | Approved: ${formatINR(i.approvedNum)} | Disputed: ${formatINR(diff)}\n     Basis: ${i.note}`;
+        })
+        .join('\n\n');
+
+      const approvedLines = audit.items
+        .filter(i => i.status === 'approved' && i.approvedNum === i.billedNum)
+        .map(i => `  • ${i.item} (${i.clause}): ${formatINR(i.approvedNum)} — Approved`)
+        .join('\n');
+
+      return `To,\nClaims & Billing Adjudication Desk\n\nSubject: Formal Policy Audit & Claim Reconciliation — ${audit.billName} (${audit.patientOrRef})\n\nDear Adjudication Team,\n\nWe submit this verified line-by-line audit prepared by ${profileName} under the governing provisions of "${audit.rulebookTitle}" (${audit.domain}):\n\nFINANCIAL SUMMARY\n• Total Billed Amount: ${formatINR(audit.totalBilledNum)}\n• Verified Approved Payout: ${formatINR(audit.approvedNum)}\n• Disputed / Overcharged Deductions: ${formatINR(audit.disputedNum)}\n• Net Savings Identified: ${formatINR(audit.disputedNum)}\n\n${disputedLines ? 'DISPUTED & ADJUSTED LINE ITEMS\n' + disputedLines + '\n\n' : ''}${approvedLines ? 'APPROVED POLICY-ELIGIBLE ITEMS\n' + approvedLines + '\n\n' : ''}Kindly process the verified settlement of ${formatINR(audit.approvedNum)} and issue a formal itemized remittance advice.\n\nSincerely,\n${profileName}\nGenerated via ClaimLens`;
+    }
+
+    function loadAuditIntoWorkspace(audit, scrollToResults = false) {
+      currentAuditObject = audit;
+      openProofRows.clear();
+      openOverrideRows.clear();
+
+      recalculateAuditMetricsAndLetter(audit);
+
+      document.getElementById('activeBillTitle').textContent = audit.billName;
+      document.getElementById('activeRulebookTitle').textContent = audit.rulebookTitle;
+      document.getElementById('activeAuditMetaLabel').textContent = `Viewing: ${audit.billName} (${audit.date})`;
+
+      renderMetricsAndItems(audit);
+
+      if (scrollToResults) {
+        document.getElementById('summaryMetricsGrid').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    }
+
+    function renderMetricsAndItems(audit) {
+      const pct = audit.totalBilledNum > 0
+        ? Math.round((audit.approvedNum / audit.totalBilledNum) * 100)
+        : 0;
+      const flaggedCount = audit.items.filter(i => i.status !== 'approved').length;
+
+      document.getElementById('metricBilled').textContent = formatINR(audit.totalBilledNum);
+      document.getElementById('metricItemsCount').textContent = `${audit.items.length} line item${audit.items.length === 1 ? '' : 's'}`;
+
+      document.getElementById('metricApproved').textContent = formatINR(audit.approvedNum);
+      document.getElementById('metricApprovedPct').textContent = `${pct}% eligible`;
+
+      document.getElementById('metricDisputed').textContent = formatINR(audit.disputedNum);
+      document.getElementById('metricFlaggedCount').textContent = flaggedCount === 0
+        ? 'Zero discrepancies'
+        : `${flaggedCount} flagged / partial`;
+
+      document.getElementById('metricSavings').textContent = `${pct}%`;
+      document.getElementById('metricSavingsSub').textContent = `${formatINR(audit.disputedNum)} saved`;
+
+      const listEl = document.getElementById('lineByLineContainer');
+      listEl.innerHTML = audit.items.map(row => {
+        const isProofOpen = openProofRows.has(row.id);
+        const isOverrideOpen = openOverrideRows.has(row.id);
+
+        const iconMap = {
+          approved: 'check_circle',
+          flagged: 'warning',
+          partial: 'tune'
+        };
+
+        const labelMap = {
+          approved: 'Approved',
+          flagged: `Flagged (-${formatINR(row.billedNum)})`,
+          partial: `Partially Covered (${formatINR(row.approvedNum)})`
+        };
+
+        return `
+          <div class="md-group-row" id="audit-row-${row.id}">
+            <div class="row-main-flex">
+              <div class="row-left">
+                <div class="row-status-icon ${row.status}">
+                  <span class="ms-icon filled">${iconMap[row.status] || 'check_circle'}</span>
+                </div>
+                <div style="min-width: 0; flex: 1;">
+                  <div class="row-main-title">${escapeHtml(row.item)}</div>
+                  <div class="row-clause-ref">${escapeHtml(row.clause)}</div>
+                  <div class="row-explanation">${escapeHtml(row.note)}</div>
+
+                  <div class="row-controls-bar">
+                    <button class="row-action-chip md-interactive ${isProofOpen ? 'active' : ''}" onclick="togglePolicyProof('${row.id}')">
+                      <span class="ms-icon" style="font-size: 16px;">policy</span>
+                      <span>${isProofOpen ? 'Hide Policy Proof' : 'View Policy Proof'}</span>
+                    </button>
+
+                    <button class="row-action-chip md-interactive ${isOverrideOpen ? 'active' : ''}" onclick="toggleOverrideEditor('${row.id}')">
+                      <span class="ms-icon" style="font-size: 16px;">edit</span>
+                      <span>Override Status / Edit Amount</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="row-right-meta">
+                <div class="row-amount-stack">
+                  <div class="row-amount">${formatINR(row.approvedNum)} approved</div>
+                  <div class="row-billed-sub">Billed: ${formatINR(row.billedNum)}</div>
+                </div>
+                <span class="status-pill ${row.status}">${labelMap[row.status]}</span>
+              </div>
+            </div>
+
+            <!-- Verifiable Policy Proof Drawer -->
+            <div class="policy-proof-drawer ${isProofOpen ? 'open' : ''}">
+              <div class="proof-header-tag">
+                <span class="ms-icon filled" style="font-size: 16px;">verified</span>
+                <span>VERBATIM POLICY SOURCE SNIPPET • ${escapeHtml(row.clause.toUpperCase())}</span>
+              </div>
+              <div class="proof-snippet-quote">${escapeHtml(row.source_snippet)}</div>
+            </div>
+
+            <!-- Inline Human Row Override Editor -->
+            <div class="inline-override-drawer ${isOverrideOpen ? 'open' : ''}">
+              <div class="override-field">
+                <label>Override Status</label>
+                <select id="override-status-${row.id}" onchange="handleOverrideStatusSelect('${row.id}', ${row.billedNum})">
+                  <option value="approved" ${row.status === 'approved' ? 'selected' : ''}>Approved (100%)</option>
+                  <option value="partial" ${row.status === 'partial' ? 'selected' : ''}>Partially Covered</option>
+                  <option value="flagged" ${row.status === 'flagged' ? 'selected' : ''}>Flagged (₹0)</option>
+                </select>
+              </div>
+
+              <div class="override-field">
+                <label>Approved Amount (Max ${formatINR(row.billedNum)})</label>
+                <input type="number" id="override-amount-${row.id}" min="0" max="${row.billedNum}" value="${row.approvedNum}" />
+              </div>
+
+              <button class="btn-tonal-primary md-interactive" style="height: 42px; padding: 0 18px;" onclick="applyRowOverride('${row.id}')">
+                <span class="ms-icon" style="font-size: 18px;">check</span>
+                <span>Apply Override</span>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('coverLetterText').textContent = audit.coverLetter;
+    }
+
+    function togglePolicyProof(rowId) {
+      if (openProofRows.has(rowId)) {
+        openProofRows.delete(rowId);
+      } else {
+        openProofRows.add(rowId);
+      }
+      if (currentAuditObject) renderMetricsAndItems(currentAuditObject);
+    }
+
+    function toggleOverrideEditor(rowId) {
+      if (openOverrideRows.has(rowId)) {
+        openOverrideRows.delete(rowId);
+      } else {
+        openOverrideRows.add(rowId);
+      }
+      if (currentAuditObject) renderMetricsAndItems(currentAuditObject);
+    }
+
+    function handleOverrideStatusSelect(rowId, billedNum) {
+      const statusSel = document.getElementById(`override-status-${rowId}`);
+      const amtInput = document.getElementById(`override-amount-${rowId}`);
+      if (!statusSel || !amtInput) return;
+
+      if (statusSel.value === 'approved') {
+        amtInput.value = billedNum;
+      } else if (statusSel.value === 'flagged') {
+        amtInput.value = 0;
+      }
+    }
+
+    function applyRowOverride(rowId) {
+      if (!currentAuditObject) return;
+      const row = currentAuditObject.items.find(i => i.id === rowId);
+      if (!row) return;
+
+      const newStatus = document.getElementById(`override-status-${rowId}`).value;
+      const rawAmt = Number(document.getElementById(`override-amount-${rowId}`).value);
+      const clampedAmt = Math.max(0, Math.min(row.billedNum, isNaN(rawAmt) ? 0 : rawAmt));
+
+      row.status = newStatus;
+      row.approvedNum = newStatus === 'approved' ? row.billedNum : (newStatus === 'flagged' ? 0 : clampedAmt);
+      row.note = `Human adjudicator override applied (${newStatus === 'approved' ? 'Approved in full' : newStatus === 'flagged' ? 'Disallowed' : `Adjusted to ${formatINR(row.approvedNum)}`}).`;
+      currentAuditObject.coverLetterFromApi = false;
+
+      openOverrideRows.delete(rowId);
+
+      recalculateAuditMetricsAndLetter(currentAuditObject);
+      saveAppState();
+
+      renderMetricsAndItems(currentAuditObject);
+      renderHistoryView();
+      showSnackbar('Override saved — metrics & cover letter updated');
+    }
+
+    function switchResultTab(tab) {
+      const isBreakdown = tab === 'breakdown';
+      document.getElementById('tabBtnBreakdown').classList.toggle('active', isBreakdown);
+      document.getElementById('tabBtnLetter').classList.toggle('active', !isBreakdown);
+
+      document.getElementById('lineByLineContainer').style.display = isBreakdown ? 'flex' : 'none';
+      document.getElementById('coverLetterContainer').classList.toggle('active', !isBreakdown);
+    }
+
+    function copyCoverLetter() {
+      const text = document.getElementById('coverLetterText').textContent;
+      const temp = document.createElement('textarea');
+      temp.value = text;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand('copy');
+      document.body.removeChild(temp);
+      showSnackbar('Formal cover letter copied to clipboard');
+    }
+
+    function downloadCoverLetterTxt() {
+      const text = document.getElementById('coverLetterText').textContent;
+      const baseName = currentAuditObject
+        ? currentAuditObject.billName.replace(/\.[^/.]+$/, '') + '_Cover_Letter.txt'
+        : 'ClaimLens_Cover_Letter.txt';
+
+      const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = baseName;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+      showSnackbar(`Downloaded ${baseName}`);
+    }
+
+    // ========================================================================
+    // 5. VIEW 2: SAVED AUDITS (/history)
+    // ========================================================================
+    function renderHistoryView() {
+      const profile = getActiveProfile();
+      const query = (document.getElementById('historySearchInput')?.value || '').toLowerCase().trim();
+      const container = document.getElementById('savedAuditsList');
+
+      const filtered = profile.audits.filter(a =>
+        a.billName.toLowerCase().includes(query) ||
+        a.patientOrRef.toLowerCase().includes(query) ||
+        a.rulebookTitle.toLowerCase().includes(query)
+      );
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="md-group-row" style="align-items: center; padding: 36px; text-align: center;">
+            <div class="row-main-title">No saved audits found for ${escapeHtml(profile.name)}</div>
+            <div class="row-explanation">Run a policy audit in Audit Workspace to save it to this profile.</div>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered.map(audit => {
+        recalculateAuditMetricsAndLetter(audit);
+        const hasDispute = audit.disputedNum > 0;
+        return `
+          <div class="md-group-row md-interactive" onclick="openSavedAudit('${audit.id}')">
+            <div class="row-main-flex" style="align-items: center;">
+              <div class="row-left">
+                <div class="row-status-icon neutral">
+                  <span class="ms-icon filled">receipt_long</span>
+                </div>
+                <div>
+                  <div class="row-main-title">${escapeHtml(audit.patientOrRef)}</div>
+                  <div class="row-clause-ref">${escapeHtml(audit.billName)} • ${escapeHtml(audit.rulebookTitle)}</div>
+                  <div class="row-explanation">${escapeHtml(audit.date)} • ${escapeHtml(audit.domain)}</div>
+                </div>
+              </div>
+              <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+                <div class="row-right-meta">
+                  <div class="row-amount-stack">
+                    <div class="row-amount">${formatINR(audit.approvedNum)} / ${formatINR(audit.totalBilledNum)}</div>
+                  </div>
+                  <span class="status-pill ${hasDispute ? 'flagged' : 'approved'}">
+                    ${hasDispute ? `${formatINR(audit.disputedNum)} Disputed` : '100% Approved'}
+                  </span>
+                </div>
+                <button class="icon-circle-btn danger md-interactive" title="Delete saved audit" onclick="event.stopPropagation(); promptDeleteAudit('${audit.id}')">
+                  <span class="ms-icon" style="font-size: 18px;">delete</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openSavedAudit(auditId) {
+      const profile = getActiveProfile();
+      const found = profile.audits.find(a => a.id === auditId);
+      if (!found) return;
+
+      selectDomain(found.domain);
+      loadAuditIntoWorkspace(found, false);
+      switchResultTab('breakdown');
+      navigateTo('workspace');
+      showSnackbar(`Re-opened saved audit: ${found.billName}`);
+    }
+
+    function promptDeleteAudit(auditId) {
+      const profile = getActiveProfile();
+      const found = profile.audits.find(a => a.id === auditId);
+      if (!found) return;
+
+      openConfirmDeleteModal(
+        'Delete Saved Audit?',
+        `Remove "${found.patientOrRef}" (${found.billName}) from ${profile.name}'s history?`,
+        () => {
+          profile.audits = profile.audits.filter(a => a.id !== auditId);
+          saveAppState();
+          document.getElementById('historyCountBadge').textContent = profile.audits.length;
+          if (currentAuditObject && currentAuditObject.id === auditId) {
+            if (profile.audits.length > 0) {
+              loadAuditIntoWorkspace(profile.audits[0], false);
+            } else {
+              renderEmptyWorkspaceState(profile);
+            }
+          }
+          renderHistoryView();
+          showSnackbar('Saved audit deleted');
+        }
+      );
+    }
+
+    // ========================================================================
+    // 6. VIEW 3: RULEBOOK LIBRARY (/rulebooks) — PIN, USE, EDIT/CUSTOMIZE, DELETE
+    // ========================================================================
+    function renderRulebooksView() {
+      const profile = getActiveProfile();
+      const container = document.getElementById('rulebookLibraryList');
+
+      if (profile.rulebooks.length === 0) {
+        container.innerHTML = `
+          <div class="md-group-row" style="align-items: center; padding: 36px; text-align: center;">
+            <div class="row-main-title">No rulebooks saved for ${escapeHtml(profile.name)}</div>
+            <div class="row-explanation">Click <strong>+ Add New Rulebook</strong> above to add a policy file, URL, or custom notes.</div>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = profile.rulebooks.map(rb => {
+        const isPinned = rb.id === profile.pinnedRulebookId;
+        const verTag = rb.version ? ` • ${rb.version}` : '';
+        return `
+          <div class="md-group-row">
+            <div class="row-main-flex" style="align-items: center;">
+              <div class="row-left">
+                <div class="row-status-icon neutral">
+                  <span class="ms-icon filled">menu_book</span>
+                </div>
+                <div style="min-width: 0; flex: 1;">
+                  <div class="row-main-title">${escapeHtml(rb.title)}</div>
+                  <div class="row-clause-ref">${escapeHtml(rb.domain)}${escapeHtml(verTag)} • ${rb.clauses} indexed clauses</div>
+                  <div class="row-explanation">${escapeHtml(rb.sourceType)}: ${escapeHtml(rb.source)}</div>
+                  ${rb.customNotes ? `
+                    <div class="row-custom-rules-badge">
+                      <span class="ms-icon" style="font-size: 16px; color: var(--md-sys-color-primary);">tune</span>
+                      <span>${escapeHtml(rb.customNotes)}</span>
+                    </div>
+                  ` : ''}
+                </div>
+              </div>
+
+              <div class="rulebook-actions">
+                <button class="pin-toggle-pill md-interactive ${isPinned ? 'pinned' : ''}" onclick="pinRulebook('${rb.id}')">
+                  <span class="ms-icon ${isPinned ? 'filled' : ''}" style="font-size: 17px;">push_pin</span>
+                  <span>${isPinned ? 'Pinned Default' : 'Pin as Default'}</span>
+                </button>
+
+                <button class="btn-tonal-secondary md-interactive" style="height: 38px; padding: 0 14px; font-size: 13px;" onclick="useRulebookInAudit('${rb.id}')">
+                  <span>Use in Audit</span>
+                  <span class="ms-icon" style="font-size: 18px;">arrow_forward</span>
+                </button>
+
+                <button class="btn-tonal-secondary md-interactive" style="height: 38px; padding: 0 14px; font-size: 13px;" title="Edit or customize rulebook" onclick="openRulebookFormModal('${rb.id}')">
+                  <span class="ms-icon" style="font-size: 17px;">edit</span>
+                  <span>Edit / Customize</span>
+                </button>
+
+                <button class="icon-circle-btn danger md-interactive" style="width: 38px; height: 38px;" title="Delete rulebook" onclick="promptDeleteRulebook('${rb.id}')">
+                  <span class="ms-icon" style="font-size: 18px;">delete</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function pinRulebook(rbId) {
+      const profile = getActiveProfile();
+      profile.pinnedRulebookId = rbId;
+      activeRulebookId = rbId;
+      saveAppState();
+      syncProfileUI(false);
+      const rb = profile.rulebooks.find(r => r.id === rbId);
+      showSnackbar(`Pinned "${rb.title}" as default for ${profile.name}`);
+    }
+
+    function useRulebookInAudit(rbId) {
+      const profile = getActiveProfile();
+      const rb = profile.rulebooks.find(r => r.id === rbId);
+      if (!rb) return;
+
+      activeRulebookId = rb.id;
+      selectDomain(rb.domain);
+      document.getElementById('activeRulebookTitle').textContent = rb.title;
+      document.getElementById('rulebookSourceTag').textContent = rb.id === profile.pinnedRulebookId ? 'Pinned Default' : rb.sourceType;
+      navigateTo('workspace');
+      showSnackbar(`Selected rulebook: ${rb.title}`);
+    }
+
+    function openRulebookFormModal(rbId = null) {
+      const profile = getActiveProfile();
+      editingRulebookId = rbId;
+      modalPreviousRulebookFile = selectedRulebookFile;
+      modalPreviousRulebookId = selectedRulebookId;
+      modalRulebookFile = null;
+      modalRulebookText = '';
+      modalRulebookClauses = 0;
+      rulebookModalSaveCompleted = false;
+
+      if (rbId) {
+        const rb = profile.rulebooks.find(r => r.id === rbId);
+        if (!rb) return;
+        document.getElementById('rulebookModalTitle').textContent = 'Edit & Customize Rulebook';
+        document.getElementById('rulebookFormName').value = rb.title;
+        document.getElementById('rulebookFormDomain').value = rb.domain;
+        document.getElementById('rulebookFormVersion').value = rb.version || 'v1.0';
+        document.getElementById('rulebookFormSource').value = rb.source;
+        document.getElementById('rulebookFormCustomNotes').value = rb.customNotes || '';
+        document.getElementById('rulebookModalSaveLabel').textContent = 'Update Rulebook';
+      } else {
+        document.getElementById('rulebookModalTitle').textContent = 'Add Rulebook to Profile';
+        document.getElementById('rulebookFormName').value = '';
+        document.getElementById('rulebookFormDomain').value = currentDomain;
+        document.getElementById('rulebookFormVersion').value = 'v2026.1';
+        document.getElementById('rulebookFormSource').value = '';
+        document.getElementById('rulebookFormCustomNotes').value = '';
+        document.getElementById('rulebookModalSaveLabel').textContent = 'Save to Profile';
+      }
+
+      document.getElementById('rulebookModalBackdrop').classList.add('open');
+      setTimeout(() => document.getElementById('rulebookFormName').focus(), 60);
+    }
+
+    function closeRulebookFormModal() {
+      if (!rulebookModalSaveCompleted) {
+        selectedRulebookFile = modalPreviousRulebookFile;
+        selectedRulebookId = modalPreviousRulebookId;
+      }
+      modalRulebookFile = null;
+      modalRulebookText = '';
+      modalRulebookClauses = 0;
+      rulebookFileSelectionForModal = false;
+      rulebookModalSaveCompleted = false;
+      editingRulebookId = null;
+      document.getElementById('rulebookModalBackdrop').classList.remove('open');
+    }
+
+    function simulatePdfSelect() {
+      rulebookFileSelectionForModal = true;
+      const input = document.getElementById('hiddenRulebookInput');
+      input.value = '';
+      input.oncancel = () => { rulebookFileSelectionForModal = false; };
+      input.click();
+    }
+
+    async function saveRulebookForm() {
+      const name = document.getElementById('rulebookFormName').value.trim();
+      const domain = document.getElementById('rulebookFormDomain').value;
+      const version = document.getElementById('rulebookFormVersion').value.trim() || 'v1.0';
+      let source = document.getElementById('rulebookFormSource').value.trim();
+      const customNotes = document.getElementById('rulebookFormCustomNotes').value.trim();
+
+      if (!name) {
+        showSnackbar('Please enter a rulebook name');
+        return;
+      }
+
+      const profile = getActiveProfile();
+      const currentRulebook = editingRulebookId
+        ? profile.rulebooks.find(item => item.id === editingRulebookId)
+        : null;
+      if (!source && modalRulebookFile) source = modalRulebookFile.name;
+      const isUrl = /^https?:\/\//i.test(source);
+      const hasUploadedFile = Boolean(
+        (modalRulebookFile && modalRulebookFile.name === source)
+        || (currentRulebook && selectedRulebookId === currentRulebook.id
+          && selectedRulebookFile && selectedRulebookFile.name === source)
+      );
+      const sourceUnchanged = currentRulebook && source === currentRulebook.source;
+      const hasStoredPolicyText = Boolean(
+        sourceUnchanged && currentRulebook.policyText && currentRulebook.policyText.trim()
+      );
+      if (!isUrl && !hasUploadedFile && !hasStoredPolicyText && !customNotes) {
+        showSnackbar('Add a policy URL, attach a rulebook file, or enter custom policy text');
+        return;
+      }
+
+      let fetchedPolicy = null;
+      let extractedPolicy = null;
+      if (isUrl) {
+        const saveButton = document.querySelector('#rulebookModalBackdrop [onclick="saveRulebookForm()"]');
+        if (saveButton) saveButton.disabled = true;
+        showSnackbar('Fetching and indexing policy URL...');
+        try {
+          fetchedPolicy = await fetchPolicyUrl(source);
+        } catch (error) {
+          showSnackbar(error.message || 'Unable to fetch policy text from this URL');
+          if (saveButton) saveButton.disabled = false;
+          return;
+        }
+        if (saveButton) saveButton.disabled = false;
+      } else if (hasUploadedFile && modalRulebookFile) {
+        extractedPolicy = {
+          text: modalRulebookText,
+          clauses_estimated: modalRulebookClauses
+        };
+      } else if (hasUploadedFile && selectedRulebookFile && !hasStoredPolicyText) {
+        const saveButton = document.querySelector('#rulebookModalBackdrop [onclick="saveRulebookForm()"]');
+        if (saveButton) saveButton.disabled = true;
+        showSnackbar('Extracting and indexing uploaded rulebook...');
+        try {
+          extractedPolicy = await extractPolicyFile(selectedRulebookFile);
+        } catch (error) {
+          showSnackbar(error.message || 'Unable to extract policy text from this file');
+          if (saveButton) saveButton.disabled = false;
+          return;
+        }
+        if (saveButton) saveButton.disabled = false;
+      }
+
+      const policyText = fetchedPolicy
+        ? fetchedPolicy.text
+        : (extractedPolicy
+          ? extractedPolicy.text
+          : (sourceUnchanged ? currentRulebook.policyText || '' : ''));
+      const clauses = fetchedPolicy
+        ? Number(fetchedPolicy.clauses_estimated)
+        : (extractedPolicy
+          ? Number(extractedPolicy.clauses_estimated)
+          : (sourceUnchanged ? Number(currentRulebook.clauses) || 0 : 0));
+
+      if (currentRulebook) {
+        const target = currentRulebook;
+        if (target) {
+          const oldTitle = target.title;
+          target.title = name;
+          target.domain = domain;
+          target.version = version;
+          target.source = source;
+          target.sourceType = isUrl ? 'URL' : (hasUploadedFile
+            ? ((modalRulebookFile || selectedRulebookFile).name.toLowerCase().endsWith('.txt')
+              ? 'TXT'
+              : (/\.(png|jpe?g)$/i.test(source) ? 'Image' : 'PDF'))
+            : (hasStoredPolicyText ? currentRulebook.sourceType : 'Custom Notes'));
+          target.clauses = clauses;
+          target.customNotes = customNotes;
+          target.policyText = policyText;
+
+          // Keep active workspace banner synced if this rulebook was selected or pinned
+          if (document.getElementById('activeRulebookTitle').textContent === oldTitle || profile.pinnedRulebookId === target.id) {
+            document.getElementById('activeRulebookTitle').textContent = name;
+          }
+          if (hasUploadedFile) {
+            selectedRulebookFile = modalRulebookFile || selectedRulebookFile;
+            selectedRulebookId = target.id;
+          } else if (selectedRulebookId === target.id) {
+            selectedRulebookFile = null;
+            selectedRulebookId = null;
+          }
+        }
+        if (activeRulebookId === currentRulebook.id || profile.pinnedRulebookId === currentRulebook.id) {
+          activeRulebookId = currentRulebook.id;
+        }
+        if (!saveAppState()) {
+          showSnackbar('Rulebook updated in this session but could not be saved to browser storage');
+          return;
+        }
+        rulebookModalSaveCompleted = true;
+        closeRulebookFormModal();
+        syncProfileUI(false);
+        showSnackbar(`Updated rulebook "${name}"`);
+      } else {
+        const newRb = {
+          id: 'rb-' + Date.now(),
+          title: name,
+          domain,
+          version,
+          source,
+          sourceType: isUrl ? 'URL' : (hasUploadedFile
+            ? (modalRulebookFile.name.toLowerCase().endsWith('.txt')
+              ? 'TXT'
+              : (/\.(png|jpe?g)$/i.test(source) ? 'Image' : 'PDF'))
+            : 'Custom Notes'),
+          clauses,
+          customNotes,
+          policyText
+        };
+
+        profile.rulebooks.unshift(newRb);
+        profile.pinnedRulebookId = newRb.id;
+        activeRulebookId = newRb.id;
+        selectedRulebookId = hasUploadedFile ? newRb.id : null;
+        if (hasUploadedFile) selectedRulebookFile = modalRulebookFile;
+        const rulebookPersisted = saveAppState();
+        rulebookModalSaveCompleted = true;
+
+        closeRulebookFormModal();
+        syncProfileUI(false);
+        showSnackbar(rulebookPersisted
+          ? `Saved & pinned "${name}" to ${profile.name}`
+          : `Added "${name}" for this session, but browser storage could not save it`);
+      }
+    }
+
+    function promptDeleteRulebook(rbId) {
+      const profile = getActiveProfile();
+      const rb = profile.rulebooks.find(r => r.id === rbId);
+      if (!rb) return;
+
+      openConfirmDeleteModal(
+        `Delete "${rb.title}"?`,
+        `Remove this rulebook from ${profile.name}'s library? Existing saved audits will remain intact.`,
+        () => {
+          profile.rulebooks = profile.rulebooks.filter(r => r.id !== rbId);
+          if (activeRulebookId === rbId) activeRulebookId = null;
+          if (selectedRulebookId === rbId) {
+            selectedRulebookFile = null;
+            selectedRulebookId = null;
+          }
+          if (profile.pinnedRulebookId === rbId) {
+            profile.pinnedRulebookId = profile.rulebooks[0] ? profile.rulebooks[0].id : null;
+          }
+          saveAppState();
+          syncProfileUI(false);
+          showSnackbar(`Deleted rulebook "${rb.title}"`);
+        }
+      );
+    }
+
+    // ========================================================================
+    // 7. CONFIRM DELETE DIALOG, RIPPLES & SNACKBAR UTILITIES
+    // ========================================================================
+    let pendingDeleteCallback = null;
+
+    function openConfirmDeleteModal(title, message, onConfirm) {
+      document.getElementById('confirmDeleteTitle').textContent = title;
+      document.getElementById('confirmDeleteMessage').textContent = message;
+      pendingDeleteCallback = onConfirm;
+      document.getElementById('confirmDeleteProceedBtn').onclick = () => {
+        const fn = pendingDeleteCallback;
+        closeConfirmDeleteModal();
+        if (typeof fn === 'function') fn();
+      };
+      document.getElementById('confirmDeleteModalBackdrop').classList.add('open');
+    }
+
+    function closeConfirmDeleteModal() {
+      pendingDeleteCallback = null;
+      document.getElementById('confirmDeleteModalBackdrop').classList.remove('open');
+    }
+
+    function attachRipples() {
+      document.addEventListener('pointerdown', (e) => {
+        const target = e.target.closest('.md-interactive');
+        if (!target) return;
+        const rect = target.getBoundingClientRect();
+        const wave = document.createElement('span');
+        const size = Math.max(rect.width, rect.height);
+        wave.className = 'ripple-wave';
+        wave.style.width = wave.style.height = `${size}px`;
+        wave.style.left = `${e.clientX - rect.left - size / 2}px`;
+        wave.style.top = `${e.clientY - rect.top - size / 2}px`;
+        target.appendChild(wave);
+        wave.addEventListener('animationend', () => wave.remove());
+      });
+    }
+
+    let snackTimer;
+    function showSnackbar(msg) {
+      const sb = document.getElementById('mdSnackbar');
+      document.getElementById('snackbarMsg').textContent = msg;
+      sb.classList.add('show');
+      clearTimeout(snackTimer);
+      snackTimer = setTimeout(() => sb.classList.remove('show'), 2800);
+    }
+
+    // Boot application
+    initApp();
+  </script>
+</body>
+</html>
